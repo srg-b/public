@@ -2,6 +2,30 @@
 
 An agent skill that turns the AI and product newsletters in your mailbox into one practical digest: what you can use or decide today. It helps you choose newsletters to subscribe to, reads them from a Gmail label or an Outlook folder, and can run on demand, on a schedule, or as a read-only preview.
 
+## How it works
+
+Point the skill at one label or folder in your mailbox where your newsletters land, such as "Newsletters". If you don't have a set of newsletters you're happy with yet, it suggests five to sign up for: Lenny's Newsletter, The Product Compass, The Decoder, Future Tools and The Rundown AI. You sign up yourself, and you can pick any of them or none.
+
+Each run takes the oldest unread newsletters it hasn't processed yet and turns them into one digest of 600 to 800 words, about a three-to-four-minute read. It takes five newsletters per run by default. Choose three for more depth per newsletter, or ten for just the highlights.
+
+Your newsletters stay unread unless you ask it to mark them as read. The skill keeps its own record of what it has already processed, so nothing is covered twice.
+
+## What the digest looks like
+
+The digest is written for people who build products and want to put AI to work. Every digest has the same shape:
+
+- **Main takeaway:** one short, practical paragraph.
+- **Insights:** up to three ways product practice is changing with AI, each with a concrete example and what it changes for you.
+- **Things To Know:** up to five tools, methods or how-tos you can try today.
+- **Mental model:** one idea you can apply, when the newsletters support one.
+- **Processing log:** every newsletter it read, and whether it was included, partly included, dropped or failed, with a short reason for each drop.
+
+## What makes the cut
+
+Your own product practice comes first: discovery, research, prototyping, experiments, decisions and how you use AI in your work. Ways a small team can work better come second. If you tell it your industry, it also covers news from that industry, but only when the item has a concrete use.
+
+A tool or method only reaches Things To Know if you can use it today, there's evidence behind it, and there's a way to try it, such as a link or a step-by-step method. Announcements, promotions and tools you can't get access to yet are dropped. If nothing qualifies, the digest says so instead of padding the list.
+
 ## Requirements
 
 - An assistant that supports agent skills (SKILL.md), such as Claude, Claude Code, Codex or Cursor.
