@@ -52,15 +52,15 @@ The course lives in files, so that any new conversation can take over where the 
     exam-1.md          exam and scoring guide; exam-2.md is a new attempt
     exam-1-check.md    the checker's verdict on the exam
     exam-1-result.md   the learner's answers, and the grades with reasons
-  homepage.html        the learner's overview of the course, made by a script
+  study-record.html    the learner's overview of the course, made by a script
   requests/            briefs from the tutor and work orders from the orchestrator
 ```
 
 Read `references/database.md` before you change `course.json`. Its fields are fixed, so that every agent and tool can rely on them.
 
-**The homepage** shows the learner the course, their progress, what comes next and their grades. It is only updated when they ask to see or update it. Then the orchestrator or tutor runs this, and gives them the link or path to `homepage.html`, which they open in their browser:
+**The study record** is one page that shows the learner the course, their progress, what comes next and their grades. It is only updated when they ask to see or update it. Then the orchestrator or tutor runs this, and gives them the link or path to `study-record.html`, which they open in their browser:
 
-> python3 <skill path>/scripts/homepage.py <course folder>
+> python3 <skill path>/scripts/study_record.py <course folder>
 
 Don't change the page by hand. If you can't run Python, say that the page can't be updated here, and tell them what they wanted to know.
 

@@ -13,7 +13,7 @@
       "properties": {
         "title": { "type": "string" },
         "introduction": { "type": "string", "description": "Two to four sentences to the learner: what the course is for and what they can do at the end. Empty until the map is approved." },
-        "field": { "type": "string", "description": "The field of the course, word for word from fields.json. It decides the cover of the homepage. Empty until the map is approved." },
+        "field": { "type": "string", "description": "The field of the course, word for word from fields.json. It decides the cover of the study record. Empty until the map is approved." },
         "goal": { "type": "string", "description": "What the learner wants to be able to do, and why." },
         "stage": { "type": "string", "enum": ["design", "teaching", "done"] },
         "next_step": { "type": "string", "description": "Enough for a new chat to go on from here, including practice that isn't finished. Keep it short." },

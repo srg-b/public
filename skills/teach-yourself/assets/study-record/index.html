@@ -90,7 +90,7 @@ summary .h{grid-column:2;grid-row:2}summary .st{grid-column:3;grid-row:2;text-al
 <section id="todos" style="padding-top:0"><h2>What you can do now</h2><div class="todo" id="todo"></div></section>
 <section id="course" style="padding-top:0"><h2>The course</h2><div class="mods" id="mods"></div></section>
 <section id="report" style="padding-top:0"><h2>Your grades</h2><div class="mods gr" id="grades"></div><p class="s note">A 6 is a pass. The steps above it aren’t equal: an 8 is already good work, an 8.5 is excellent, and a 9 or 10 is exceptional. A 10 is good enough to publish.</p><p class="s note2" id="scale"></p></section>
-<footer class="s">To bring this page up to date, ask your tutor.</footer>
+<footer class="s">To bring this study record up to date, ask your tutor.</footer>
 
 <noscript><section><p>This page needs JavaScript to show your course.</p></section></noscript>
 <script src="covers.js"></script>
@@ -98,7 +98,7 @@ summary .h{grid-column:2;grid-row:2}summary .st{grid-column:3;grid-row:2;text-al
 <script>
 {
 const $=i=>document.getElementById(i),db=window.COURSE;
-if(!db){document.body.innerHTML='<section><h1>Your course can’t be shown here</h1><p>Ask your tutor to update this page.</p></section>';throw new Error('data.js is missing')}
+if(!db){document.body.innerHTML='<section><h1>Your course can’t be shown here</h1><p>Ask your tutor to update your study record.</p></section>';throw new Error('data.js is missing')}
 const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const c=db.course,ms=db.modules,here=ms.find(m=>m.id===c.current_module);
 const day=d=>{const[y,m,n]=d.split('-');return new Date(y,m-1,n).toLocaleDateString('en-GB',{day:'numeric',month:'long'})};

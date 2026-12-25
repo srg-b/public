@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Make or update the learner's homepage.
+"""Make or update the learner's study record.
 
-Usage: python3 homepage.py <course folder>
+Usage: python3 study_record.py <course folder>
 
-Writes <course folder>/homepage.html: one file with the page, the data from
-course.json, the covers and the fonts, so that it opens anywhere. Leaves out private facts about the learner and everything that
-belongs to the tutor. Needs only Python's standard library.
+Writes <course folder>/study-record.html: one file with the page, the data from
+course.json, the covers and the fonts, so that it opens anywhere.
+Leaves out private facts about the learner and everything that belongs to the
+tutor. Needs only Python's standard library.
 """
 import base64
 import datetime
@@ -17,7 +18,7 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 import course as database
 
-PAGE = Path(__file__).resolve().parent.parent / "assets" / "homepage"
+PAGE = Path(__file__).resolve().parent.parent / "assets" / "study-record"
 COURSE = ("title", "introduction", "current_module", "target_grade")
 MODULE = ("id", "folder", "title", "purpose", "introduction", "hours", "exam_kind", "final_project", "status",
           "readings", "teaching_order", "exam_minutes", "exams")
@@ -36,7 +37,7 @@ def main():
     errors = []
     database.check_schema(db, json.loads(database.SCHEMA.read_text(encoding="utf-8")), "course.json", errors)
     if errors:
-        print("The page wasn't updated, because course.json has mistakes. Run course.py to see them.")
+        print("The study record wasn't updated, because course.json has mistakes. Run course.py to see them.")
         return 1
 
     covers = json.loads((database.SCHEMA.parent / "fields.json").read_text(encoding="utf-8"))["covers"]
@@ -69,7 +70,7 @@ def main():
     )
     # The course goes in last, so that nothing above changes its text.
     page = page.replace('<script src="data.js"></script>', f"<script>{script}</script>")
-    target = folder / "homepage.html"
+    target = folder / "study-record.html"
     target.write_text(page, encoding="utf-8")
     print(f"Updated {target}")
     return 0

@@ -45,7 +45,7 @@ Save a small work order with two steps, as `building.md` describes: the capabili
 
 Start the course planner. Show the map as a short table: module, what it is for, hours, kind of exam. Say what you left out and why, in a sentence or two, so they can object.
 
-Ask whether they want a final project. Recommend one when the goal is a job or paid work and the hours allow it. If they want one, add it to the map as the last module, with `final_project` true and its hours. Adjust until they approve. Then save the date, write the course's introduction and look up its field in `fields.json`, next to this file, by the rule at its top. The field decides the color of the homepage.
+Ask whether they want a final project. Recommend one when the goal is a job or paid work and the hours allow it. If they want one, add it to the map as the last module, with `final_project` true and its hours. Adjust until they approve. Then save the date, write the course's introduction and look up its field in `fields.json`, next to this file, by the rule at its top. The field decides the color of the study record.
 
 ## 5. First module
 
@@ -57,4 +57,4 @@ When the first module has passed its check, set the stage to teaching, the curre
 
 > Continue my course as my tutor. Use the teach-yourself skill and read `<path>/course.json`.
 
-Say which model to pick: a strong one with medium effort. Make the homepage as `SKILL.md` describes, link it, and say that they can ask their tutor to update it whenever they want to see how far they are. End there.
+Say which model to pick: a strong one with medium effort. Make the study record as `SKILL.md` describes, link it, and say that they can ask their tutor to update it whenever they want to see how far they are. End there.

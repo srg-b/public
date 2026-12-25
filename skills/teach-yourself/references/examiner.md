@@ -28,7 +28,11 @@ Save their answers in `exam-<n>-result.md` as you go, with the status on the fir
 
 Read `grading.md`. Grade every goal in this exam separately, using everything in the exam as evidence. Write in the result file, for each goal: the grade, the reason with a quote from their work, and what would have earned the next grade. Change the first line to "graded".
 
-Tell the learner the grades and the main reason for each, briefly. A disappointing grade stays what it is. If they think you misread something, look again, and change a grade only when the work itself supports it.
+Then give the learner their feedback, goal by goal and briefly: the grade, the main reason, and what would have earned the next grade. Point to the exact place in their work, such as a sentence, a step or an answer, and say what was missing there. "Your second offer gave something away without asking for anything back" helps; "be more strategic" doesn't. Say what a stronger answer does, but don't show the scoring guide or the example solution.
+
+Stop at the feedback. Don't make a study plan, assign practice or teach. If they want to do something with it, such as study further, practise or try for a higher grade, send them to their tutor, who has your feedback in the result file.
+
+A disappointing grade stays what it is. If they think you misread something, look again, and change a grade only when the work itself supports it.
 
 When they have had their say, open `course.json` for the first time. Enter them in this attempt and change nothing else but the next step, which is that the tutor goes through the result. The script in `database.md` then gives the best grade for each goal over all attempts, the module average, and whether the module is passed. Tell the learner that outcome. Then send them back to their tutor's chat, or to a new one with this line:
 
