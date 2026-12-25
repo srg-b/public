@@ -32,21 +32,21 @@ Building a module starts several agents, some on strong models, so expect it to 
 
 ## Install
 
-Install the skill for your whole user account, so that it's there in whichever folder you keep your course. These commands do that for Claude Code.
+These commands install the skill for your whole user account, so that it's there in whichever folder you keep your course. To install in the current folder only, leave out `-g` or `--scope user`.
 
-With the skills CLI:
-
-```bash
-npx skills add srg-b/public --skill teach-yourself -g -a claude-code
-```
-
-With the GitHub CLI:
+With the skills CLI, which asks which assistants to install to:
 
 ```bash
-gh skill install srg-b/public teach-yourself --agent claude-code --scope user
+npx skills add srg-b/public --skill teach-yourself -g
 ```
 
-For another assistant, replace `claude-code` with its name, such as `codex` or `cursor`. To install in the current folder only, leave out `-g` or `--scope user`.
+With the GitHub CLI, logged in with `gh auth login`:
+
+```bash
+gh skill install srg-b/public teach-yourself --scope user
+```
+
+Choose your assistant when asked. If you're not asked, add `--agent` and its name, such as `--agent claude-code`.
 
 Or by hand: copy the `skills/teach-yourself` folder into your assistant's skills folder, for example `~/.claude/skills/` for Claude Code.
 
