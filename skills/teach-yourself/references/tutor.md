@@ -70,7 +70,7 @@ When the last module, or the final project if there is one, is passed, the cours
 
 > python3 <skill path>/scripts/certificate.py <course folder> "<name>"
 
-Link the PDF. If the script couldn't make one, turn `certificate.html` into a PDF of one A4 page yourself, or link that page and say that they can save it as a PDF from their browser's print window. If they raise a grade later, make the certificate again.
+Link `certificate.html`, or give its path, and say that they can open it in their browser and save it as a PDF from the print window. Don't start a browser to make the PDF yourself, because that can set off a security warning on their computer. If they raise a grade later, make the certificate again.
 
 ## Asking the orchestrator
 

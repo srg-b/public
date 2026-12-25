@@ -79,7 +79,7 @@ The course is done when you've passed every module, including the final project 
 
 The certificate is one page. It shows what you can now do, your grade for each module, and your final grade, which is the average of your module grades. It also says that an AI taught and graded the course, so it's a personal record and not an accredited diploma.
 
-You get it as a PDF. If your tutor can't make one, open the web page it gives you and save it as a PDF from your browser's print window.
+You get it as a web page. To save it as a PDF, open it in your browser, choose Print, and then save as PDF.
 
 You can still raise a grade afterwards. Ask your tutor to make the certificate again when you have.
 

@@ -29,7 +29,6 @@ When you've passed every module, you get a certificate with your name, what you 
 - Web access, to find and check sources.
 - Storage that new chats can open too, such as a project's own storage, a connected cloud drive or a folder on your computer.
 - Python 3.8 or later, recommended. Without it, the skill can still teach, but it can't make your certificate or your study record, the page that shows your progress and grades.
-- For a certificate in PDF: Python 3.10 or later, and Chrome, Chromium or Edge. Otherwise, you get it as a web page that you can save as a PDF from your browser.
 
 Building a module starts several agents, some on strong models, so expect it to use more of your plan than a normal chat.
 
