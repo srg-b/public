@@ -26,7 +26,7 @@ Each module ends with an exam: a realistic task, questions about your work, and 
 - An assistant that supports agent skills (SKILL.md) and can start other agents, such as Claude Code.
 - Web access, to find and check sources.
 - Storage that new chats can open too, such as a project's own storage, a connected cloud drive or a folder on your computer.
-- Python 3.8 or later, recommended. Without it, the skill can still teach, but it can't make your course homepage.
+- Python 3.8 or later, recommended. Without it, the skill can still teach, but it can't make your study record, the page that shows your progress and grades.
 
 Building a module starts several agents, some on strong models, so expect it to use more of your plan than a normal chat.
 

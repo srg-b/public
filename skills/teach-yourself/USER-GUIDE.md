@@ -56,11 +56,11 @@ Pick a strong model with high effort for this chat, and set aside enough time. D
 
 There are three parts: a task, questions about your work, and questions from memory. You can ask the examiner to clarify a question. Getting real help, from the examiner or your tutor, makes the exam invalid, and you'd have to take a new one.
 
-At the end, you get a grade and the main reason for it, for each learning goal. If you think the examiner misread something, say so.
+At the end, you get feedback on each learning goal: your grade, the main reason for it, and what would have earned the next grade. If you think the examiner misread something, say so. For more study or practice, go to your tutor, who can read the same feedback.
 
 ## 4. After the exam
 
-Go back to your tutor's chat to go through the result.
+Go back to your tutor's chat. Ask about any feedback you didn't understand, and decide together what to do next.
 
 | Result | What happens |
 | --- | --- |
@@ -77,14 +77,14 @@ The next module is built after this, based on what you've shown so far. That tak
 
 | When you want to… | Say |
 | --- | --- |
-| see your progress and grades | "Update my homepage." |
+| see your progress and grades | "Update my study record." |
 | get unstuck | "Give me a hint." |
 | get more explanation | "I need extra reading on this." |
 | change your target | "I want to aim for an 8 in this module." |
 | improve an earlier grade | "I want to retake module 2 for a higher grade." |
 | change the course | "My goal has changed." The tutor has the map redone, and you approve it again. |
 
-The homepage is a file you open in your browser. It only changes when you ask for an update.
+The study record is a page you open in your browser. It only changes when you ask for an update.
 
 ## If something goes wrong
 
