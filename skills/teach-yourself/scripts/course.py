@@ -178,6 +178,16 @@ def results(module):
     return {"best": best, "average": average, "passed": done and min(best.values()) >= PASS}
 
 
+def final_grade(db):
+    """The average of the module grades, once every module is passed. Otherwise None."""
+    modules = [results(m) for m in db["modules"]]
+    if not modules or not all(m["passed"] for m in modules):
+        return None
+    # In tenths, so that rounding half up isn't upset by how computers store decimals.
+    tenths = sum(round(m["average"] * 10) for m in modules)
+    return (2 * tenths + len(modules)) // (2 * len(modules)) / 10
+
+
 def main():
     if len(sys.argv) != 2:
         print(__doc__)
@@ -214,6 +224,8 @@ def main():
         grades = ", ".join(f"{goal} {grade or 'no grade'}" for goal, grade in r["best"].items())
         average = f"average {r['average']}, " if r["average"] is not None else ""
         print(f"{m['id']} {m['title']}: {grades}; {average}{'passed' if r['passed'] else 'not passed'}")
+    if final_grade(db):
+        print(f"Final grade of the course: {final_grade(db)}")
     return 1 if errors else 0
 
 

@@ -53,6 +53,7 @@ The course lives in files, so that any new conversation can take over where the 
     exam-1-check.md    the checker's verdict on the exam
     exam-1-result.md   the learner's answers, and the grades with reasons
   study-record.html    the learner's overview of the course, made by a script
+  certificate.pdf      the learner's certificate, made by a script when the course is done; certificate.html is the same page for a browser
   requests/            briefs from the tutor and work orders from the orchestrator
 ```
 

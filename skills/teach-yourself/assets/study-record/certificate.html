@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Certificate</title>
+<meta name="viewport" content="width=1123">
+<style>
+@font-face{font-family:"Hanken Grotesk";font-weight:100 900;font-display:swap;src:url(fonts/hanken-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";font-weight:100 900;font-display:swap;src:url(fonts/hanken-grotesk-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"STIX Two Text";font-weight:400 700;font-display:swap;src:url(fonts/stix-two-text-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"STIX Two Text";font-weight:400 700;font-display:swap;src:url(fonts/stix-two-text-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@page{size:297mm 210mm;margin:0}
+:root{--ink:#141312;--soft:#5c5854;--sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff}
+main{width:1123px;height:210mm;display:flex;overflow:hidden;background:#fff;color:var(--ink);font:20px/1.3 "STIX Two Text",Georgia,serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+h1,h2,p,ul{margin:0;padding:0}
+h1,h2{font-family:var(--sans);font-weight:800}
+svg{display:block;height:auto}
+#left{width:424px;flex:none;padding:44px;background:var(--course);display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+#left h2{font-size:var(--title,46px);line-height:1.03;letter-spacing:-.02em;text-wrap:balance}
+#left svg{width:100%}
+#facts{font:16px/1.45 var(--sans)}
+#facts p{font-size:13px;margin-top:12px}
+#right{flex:1;padding:44px 56px;display:flex;flex-direction:column;justify-content:space-between;gap:14px}
+h1,#word{line-height:1;letter-spacing:-.03em;margin:2px 0 0 -3px}
+h1{font-size:var(--name,72px);margin-bottom:10px}
+ul{list-style:none;margin-top:10px;border-bottom:2px solid var(--ink)}
+li{overflow-wrap:anywhere}
+li{padding:calc(var(--can,20px)*.4) 0;border-top:1px solid #d9d5d0;font-size:var(--can,20px)}
+li:first-child{border-top:2px solid var(--ink)}
+#final{display:flex;align-items:center;gap:28px}
+#final>div{flex:1}
+#seal{width:var(--seal,200px);flex:none}
+#word{font-size:var(--big,72px)}
+#grades{display:grid;gap:14px;margin-top:14px;padding-top:10px;border-top:2px solid var(--ink);font:13px/1.25 var(--sans);color:var(--soft)}
+#grades b{display:block;font-size:18px;line-height:1.1;font-weight:800;color:var(--ink);margin-bottom:3px}
+#grades.list{gap:3px 28px;font-size:14px;line-height:1.3;grid-auto-flow:column;grid-template-columns:repeat(2,minmax(0,1fr))}
+#grades.list div{display:flex;align-items:baseline;gap:12px}
+#grades.list b{font-size:16px;line-height:1.3;width:32px;flex:none;margin:0;white-space:nowrap}
+.s{font:13px/1.45 var(--sans);color:var(--soft)}
+</style>
+</head>
+<body>
+<main>
+<div id="left"><h2 id="course"></h2><svg id="pic" viewBox="0 0 560 400" aria-hidden="true"></svg>
+<div id="facts"><b id="date"></b><div id="size"></div><p>An AI tutor taught this course and an AI examiner graded it. This is a personal record, not an accredited diploma.</p></div></div>
+<div id="right">
+<div>Certificate for<h1 id="name"></h1>who can now<ul id="can"></ul></div>
+<div><div id="final"><svg id="seal" viewBox="0 0 240 268" role="img"></svg><div>with the final grade<h2 id="word"></h2></div></div><div id="grades"></div></div>
+<p class="s">A 6 is a pass, an 8 is good, an 8.5 is excellent, and a 9 or 10 is exceptional.</p>
+</div>
+</main>
+<script src="covers.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),d=window.COURSE,css=document.documentElement.style;
+const add=(p,tag,text)=>{const x=document.createElement(tag);x.append(text);p.append(x);return x};
+const word=v=>v<7?'Satisfactory':v<8?'More than satisfactory':v<8.5?'Good':v<9?'Excellent':'Exceptional';
+document.title=`Certificate for ${d.name}: ${d.title}`;
+css.setProperty('--course',d.cover.hex);$('pic').innerHTML=COVERS[d.cover.drawing]();
+$('course').textContent=d.title;$('name').textContent=d.name;$('word').textContent=word(d.grade);
+$('date').textContent='Completed on '+d.completed;
+$('size').textContent=`${d.modules.length} module${d.modules.length>1?'s':''}, about ${d.hours} hour${d.hours>1?'s':''} of study`;
+d.capabilities.forEach(c=>add($('can'),'li',c));
+const n=d.modules.length,g=$('grades');
+const list=()=>{g.className='list';g.style.gridTemplateColumns='';g.style.gridTemplateRows=`repeat(${Math.ceil(n/2)},auto)`};
+if(n>5)list();else g.style.gridTemplateColumns=`repeat(${n},minmax(0,1fr))`;
+d.modules.forEach(m=>{const x=add(g,'div','');add(x,'b',m.grade.toFixed(1));add(x,'span',m.title)});
+const star=Array.from({length:72},(_,k)=>{const r=k%2?101:112,a=Math.PI*k/36;return (120+r*Math.sin(a)).toFixed(1)+','+(114-r*Math.cos(a)).toFixed(1)}).join(' ');
+$('seal').setAttribute('aria-label','Final grade '+d.grade.toFixed(1));
+$('seal').innerHTML=`<path d="M66 178L30 262L64 250L82 268L118 190Z" fill="#141312"/><path d="M174 178L210 262L176 250L158 268L122 190Z" fill="#141312"/><polygon points="${star}" fill="${d.cover.hex}"/><circle cx="120" cy="114" r="88" fill="#141312"/><circle cx="120" cy="114" r="80" fill="none" stroke="#fff" stroke-width="2"/><text x="120" y="114" dy=".35em" text-anchor="middle" fill="#fff" style="font:800 ${d.grade<10?84:72}px var(--sans);letter-spacing:-.03em">${d.grade.toFixed(1)}</text>`;
+
+// Long texts and long courses: make things smaller, step by step, until it all fits on the page.
+const lines=x=>Math.round(x.offsetHeight/parseFloat(getComputedStyle(x).fontSize));
+const step=(name,from,to,tooBig)=>{for(let v=from;v>=to;v-=2){css.setProperty(name,v+'px');if(!tooBig())return}};
+const wide=x=>x.scrollWidth>x.clientWidth+1;
+const fit=()=>{
+const low=x=>x.lastElementChild.getBoundingClientRect().bottom>x.getBoundingClientRect().bottom-43,over=()=>low($('right'));
+for(const v of ['--can','--big'])css.removeProperty(v);
+// One row of grades becomes a list when a word is wider than its column.
+if([...g.children].some(x=>x.scrollWidth>x.clientWidth))list();
+css.setProperty('--seal',(n<6?200:n<9?190:176)+'px');
+step('--name',72,40,()=>lines($('name'))>1||wide($('name')));
+step('--big',72,30,()=>lines($('word'))>(d.grade<7||d.grade>=8?1:2)||wide($('word')));
+step('--title',46,22,()=>low($('left'))||wide($('course')));
+if(over())step('--can',20,16,over);
+if(over())step('--seal',n<6?200:176,140,over);
+if(over())step('--big',Math.min(56,parseInt(css.getPropertyValue('--big'))),40,over);
+if(over())step('--can',16,11,over);
+};
+fit();document.fonts.ready.then(fit);
+}
+</script>
+</body>
+</html>

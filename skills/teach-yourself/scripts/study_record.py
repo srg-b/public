@@ -28,6 +28,30 @@ def pick(record, keys):
     return {key: record[key] for key in keys if key in record}
 
 
+def cover_of(field):
+    covers = json.loads((database.SCHEMA.parent / "fields.json").read_text(encoding="utf-8"))["covers"]
+    violet = next(c for c in covers if c["name"] == "Violet")  # for a course without a field
+    cover = next((c for c in covers if field in c["fields"]), violet)
+    return pick(cover, ("hex", "drawing"))
+
+
+def build(template, data):
+    """Put the data, the drawings and the fonts into a page."""
+    # "<" is written as a code, so that no text in the course can end the script.
+    script = f"window.COURSE = {json.dumps(data)};".replace("<", "\\u003c")
+    page = (PAGE / template).read_text(encoding="utf-8")
+    drawings = (PAGE / "covers.js").read_text(encoding="utf-8")
+    page = page.replace('<script src="covers.js"></script>', f"<script>\n{drawings}</script>")
+    page = re.sub(
+        r"url\((fonts/[^)]+)\)",
+        lambda m: f"url(data:font/woff2;base64,{base64.b64encode((PAGE / m[1]).read_bytes()).decode()})",
+        page,
+    )
+    # The course goes in last, so that nothing above changes its text.
+    page = page.replace('<script src="data.js"></script>', f"<script>{script}</script>")
+    return page
+
+
 def main():
     if len(sys.argv) != 2:
         print(__doc__)
@@ -40,13 +64,10 @@ def main():
         print("The study record wasn't updated, because course.json has mistakes. Run course.py to see them.")
         return 1
 
-    covers = json.loads((database.SCHEMA.parent / "fields.json").read_text(encoding="utf-8"))["covers"]
-    violet = next(c for c in covers if c["name"] == "Violet")  # for a course without a field
-    cover = next((c for c in covers if db["course"].get("field") in c["fields"]), violet)
     now = datetime.datetime.now()
     data = {
         "updated": f"{now.day} {now:%B %Y, %H:%M}",
-        "cover": pick(cover, ("hex", "drawing")),
+        "cover": cover_of(db["course"].get("field")),
         "course": pick(db["course"], COURSE),
         "modules": [
             {
@@ -58,20 +79,8 @@ def main():
             for m in db["modules"]
         ],
     }
-    # "<" is written as a code, so that no text in the course can end the script.
-    script = f"window.COURSE = {json.dumps(data)};".replace("<", "\\u003c")
-    page = (PAGE / "index.html").read_text(encoding="utf-8")
-    drawings = (PAGE / "covers.js").read_text(encoding="utf-8")
-    page = page.replace('<script src="covers.js"></script>', f"<script>\n{drawings}</script>")
-    page = re.sub(
-        r"url\((fonts/[^)]+)\)",
-        lambda m: f"url(data:font/woff2;base64,{base64.b64encode((PAGE / m[1]).read_bytes()).decode()})",
-        page,
-    )
-    # The course goes in last, so that nothing above changes its text.
-    page = page.replace('<script src="data.js"></script>', f"<script>{script}</script>")
     target = folder / "study-record.html"
-    target.write_text(page, encoding="utf-8")
+    target.write_text(build("index.html", data), encoding="utf-8")
     print(f"Updated {target}")
     return 0
 

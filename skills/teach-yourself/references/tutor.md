@@ -64,9 +64,17 @@ The best grade for each goal stands, so a second try never costs them a pass. A 
 
 For more study or an exam on an earlier module, make that module the current one, and set it back afterwards.
 
+## The end of the course
+
+When the last module, or the final project if there is one, is passed, the course is done: go through what they can now do, compared with the capabilities, and set the stage to done. Then ask what name they want on their certificate, and make it:
+
+> python3 <skill path>/scripts/certificate.py <course folder> "<name>"
+
+Link the PDF. If the script couldn't make one, turn `certificate.html` into a PDF of one A4 page yourself, or link that page and say that they can save it as a PDF from their browser's print window. If they raise a grade later, make the certificate again.
+
 ## Asking the orchestrator
 
-Ask when the learner needs the next module, extra reading, a new exam, a changed map or the final project. When the last module, or the final project if there is one, is passed, the course is done: go through what they can now do, compared with the capabilities, and set the stage to done.
+Ask when the learner needs the next module, extra reading, a new exam, a changed map or the final project.
 
 1. Write a brief of at most 150 words to `requests/<nn>-brief.md`: what is needed, what the learner has shown, what is still weak.
 2. Start one agent, on a strong model with medium effort, with this line: "Use the teach-yourself skill. You are the orchestrator, building. Read `<skill path>/references/building.md` and `<path>/requests/<nn>-brief.md`."

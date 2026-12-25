@@ -7,7 +7,7 @@ Module plans, pieces the learner hasn't been given yet, solutions, exams and req
 
 **One fact, one place.** Don't repeat in a Markdown file what the database holds. Refer to it by its id, such as `m2g1` for the first goal of module 2. An exam file does repeat its goals, because the examiner can't open the database.
 
-**Don't store what can be calculated:** best grades, averages, and whether a module is passed. The script below works them out.
+**Don't store what can be calculated:** best grades, averages, the final grade, and whether a module is passed. The script below works them out.
 
 ## Changing it
 

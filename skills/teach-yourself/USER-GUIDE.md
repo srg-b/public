@@ -73,6 +73,16 @@ Your best grade for each goal counts, so a retake can't lower your result.
 
 The next module is built after this, based on what you've shown so far. That takes a while too.
 
+## 5. Finish the course
+
+The course is done when you've passed every module, including the final project if you chose one. Your tutor goes through what you can now do, then asks what name you want on your certificate.
+
+The certificate is one page. It shows what you can now do, your grade for each module, and your final grade, which is the average of your module grades. It also says that an AI taught and graded the course, so it's a personal record and not an accredited diploma.
+
+You get it as a PDF. If your tutor can't make one, open the web page it gives you and save it as a PDF from your browser's print window.
+
+You can still raise a grade afterwards. Ask your tutor to make the certificate again when you have.
+
 ## Useful things to say to your tutor
 
 | When you want to… | Say |
@@ -82,6 +92,7 @@ The next module is built after this, based on what you've shown so far. That tak
 | get more explanation | "I need extra reading on this." |
 | change your target | "I want to aim for an 8 in this module." |
 | improve an earlier grade | "I want to retake module 2 for a higher grade." |
+| get a new certificate after raising a grade | "Make my certificate again." |
 | change the course | "My goal has changed." The tutor has the map redone, and you approve it again. |
 
 The study record is a page you open in your browser. It only changes when you ask for an update.

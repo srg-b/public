@@ -21,12 +21,15 @@ The work is split between separate agents, so that none of them checks its own w
 
 Each module ends with an exam: a realistic task, questions about your work, and questions from memory. Grades run from 5 to 10, based on the Dutch scale. You pass a module when every learning goal gets at least a 6. You can retake an exam, and your best grade for each goal counts.
 
+When you've passed every module, you get a certificate with your name, what you can now do, and your final grade: the average of your module grades. It's a personal record, not an accredited diploma.
+
 ## Requirements
 
 - An assistant that supports agent skills (SKILL.md) and can start other agents, such as Claude Code.
 - Web access, to find and check sources.
 - Storage that new chats can open too, such as a project's own storage, a connected cloud drive or a folder on your computer.
-- Python 3.8 or later, recommended. Without it, the skill can still teach, but it can't make your study record, the page that shows your progress and grades.
+- Python 3.8 or later, recommended. Without it, the skill can still teach, but it can't make your certificate or your study record, the page that shows your progress and grades.
+- For a certificate in PDF: Python 3.10 or later, and Chrome, Chromium or Edge. Otherwise, you get it as a web page that you can save as a PDF from your browser.
 
 Building a module starts several agents, some on strong models, so expect it to use more of your plan than a normal chat.
 
@@ -61,6 +64,10 @@ The [user guide](USER-GUIDE.md) takes you through designing a course, studying w
 ## Where your data lives
 
 Your course is a folder of plain files in the storage you chose: your answers, grades and progress, what the skill knows about you as a learner, and the course material. To erase a course, delete its folder.
+
+## What's new
+
+See the [release notes](CHANGELOG.md).
 
 ## License
 

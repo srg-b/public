@@ -15,6 +15,7 @@ The steps aren't equal. An 8 is already good work, a module average of 8.5 is ex
 
 - Each learning goal gets a whole grade. The module grade is the average of the best grade for each goal, to one decimal.
 - The module is passed when every goal is at least a 6. A high grade on one goal can't make up for a low one on another.
+- The final grade of the course is the average of the module grades, to one decimal, once every module is passed.
 - AI graders tend to be generous. When you hesitate between two grades, look for the sentence in the learner's work that proves the higher one. If you can't quote it, give the lower one.
 
 ## What real graders reward
