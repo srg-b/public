@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Your course</title>
+<meta name="viewport" content="width=device-width">
+<style>
+@font-face{font-family:"Hanken Grotesk";font-weight:100 900;font-display:swap;src:url(fonts/hanken-grotesk-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Hanken Grotesk";font-weight:100 900;font-display:swap;src:url(fonts/hanken-grotesk-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"STIX Two Text";font-weight:400 700;font-display:swap;src:url(fonts/stix-two-text-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"STIX Two Text";font-weight:400 700;font-display:swap;src:url(fonts/stix-two-text-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF}
+:root{color-scheme:light dark;--course:#ff5b2e;--bg:light-dark(#fff,#151413);--ink:light-dark(#141312,#f1eeea);--soft:light-dark(#5c5854,#b0aaa3);--rule:light-dark(#d9d5d0,#3b3835);--tint:light-dark(color-mix(in srgb,var(--course) 13%,#fff),color-mix(in srgb,var(--course) 12%,#151413));--track:light-dark(color-mix(in srgb,var(--course) 32%,#fff),color-mix(in srgb,var(--course) 30%,#151413));--sans:"Hanken Grotesk","Helvetica Neue",Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "STIX Two Text",Georgia,serif;overflow-x:clip}
+header,section,footer{padding:clamp(32px,5vw,68px) max(5vw,16px,calc(50vw - 580px))}
+h1,h2,h3,h4,.s,summary{font-family:var(--sans)}
+h1{font-size:clamp(36px,5.4vw,52px);line-height:1.03;font-weight:800;letter-spacing:-.02em;margin:0 0 20px;text-wrap:balance}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;font-weight:800;letter-spacing:-.015em;margin:0 0 22px}
+h3{font-size:20px;line-height:1.2;font-weight:800;margin:0}
+h4{font-size:15px;font-weight:800;margin:0 0 6px}
+p{margin:0;max-width:62ch}
+.s{font-size:14px;line-height:1.45;color:var(--soft)}
+header{background:var(--course);color:#141312}
+header .s{color:#141312}
+.cover{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(24px,4vw,64px);align-items:center}
+.cover p{font-size:18px}
+.cover .s{font-size:14px;margin-top:22px}
+svg{display:block;width:100%;height:auto}
+.now{align-items:start;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px)}
+.now .big{font:800 clamp(24px,3vw,30px)/1.15 var(--sans);margin:4px 0 10px}
+.prog{background:var(--tint);padding:22px 20px}
+.nums{display:grid;grid-template-columns:repeat(3,auto);justify-content:space-between;gap:12px}
+.nums b{display:block;font:800 clamp(24px,3vw,32px)/1.1 var(--sans);white-space:nowrap}
+.nums .s{white-space:nowrap}
+.bar{display:flex;gap:4px;margin-top:20px}
+.bar>i{display:block;height:14px;background:var(--track)}
+.bar i i{display:block;height:100%;background:var(--course)}
+summary:focus-visible{outline:3px solid var(--course);outline-offset:2px}
+.mods{border-bottom:2px solid var(--ink)}
+details{border-top:1px solid var(--rule)}
+details:first-child{border-top:2px solid var(--ink)}
+summary{display:grid;grid-template-columns:36px minmax(0,1fr) 64px 72px 20px;gap:14px;align-items:baseline;padding:18px 0;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:22px;line-height:1;text-align:right}
+details[open] summary::after{content:"−"}
+summary .n,.g{font-size:24px;font-weight:800;line-height:1}
+summary .g{text-align:right}
+summary .p{font:16px/1.45 "STIX Two Text",Georgia,serif;color:var(--soft);margin-top:4px}
+.todo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px clamp(24px,4vw,64px);align-items:start}
+.todo h3{padding-bottom:12px;border-bottom:2px solid var(--ink)}
+.todo li{font-size:18px;padding:13px 0}
+.todo li:first-child{border-top:0}
+.todo .f{max-width:none;padding-top:12px;border-top:1px solid var(--rule)}
+h4 .s{font-weight:400}
+.at{margin-top:14px}
+.on{background:var(--tint);box-shadow:-16px 0 var(--tint),16px 0 var(--tint)}
+.on .st{font-weight:800;color:var(--ink)}
+.in{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px clamp(24px,4vw,56px);padding:2px 0 30px 50px}
+.in ul,.todo ul{list-style:none;margin:0;padding:0}
+.in li,.todo li{display:flex;justify-content:space-between;gap:16px;padding:7px 0;border-top:1px solid var(--rule)}
+.in li .s,.todo .s{flex:none;padding-top:2px}
+.gr summary{grid-template-columns:36px minmax(0,1fr) 220px 52px 20px}
+.gr .g{font-size:30px}
+.gr ul{list-style:none;margin:0;padding:0 34px 22px 50px}
+.gr li{display:grid;grid-template-columns:minmax(0,1fr) 220px 52px;gap:14px;align-items:baseline;padding:9px 0;border-top:1px solid var(--rule)}
+.gr li b{font:800 18px/1 var(--sans);text-align:right}
+[hidden]{display:none!important}
+.note{margin-top:18px}
+.note2{margin-top:8px}
+footer{border-top:1px solid var(--rule);padding-block:22px}
+@media(max-width:760px){.todo{grid-template-columns:minmax(0,1fr)}.now{grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}.prog{padding-inline:16px}.in{padding-left:0}}
+@media(max-width:620px){
+.cover,.now,.in{grid-template-columns:minmax(0,1fr)}
+.mods summary{grid-template-columns:26px minmax(0,1fr) auto 16px;gap:4px 10px}
+summary .h{grid-column:2;grid-row:2}summary .st{grid-column:3;grid-row:2;text-align:right}.mods summary::after{grid-column:4;grid-row:1}
+.gr summary .w{grid-column:2;grid-row:2}.gr summary .g{grid-column:3;grid-row:1/3}
+.gr ul{padding:0 0 18px 36px}.gr li{grid-template-columns:minmax(0,1fr) 30px;gap:0 10px}.gr li .w{grid-row:2;grid-column:1}.gr li b{grid-row:1;grid-column:2}
+}
+@media print{:root{color-scheme:light}header,.on,.prog,.bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}summary::after{display:none}body{font-size:11pt}header,section{padding:18px 0}header{padding:24px}.cover,.now,.in{grid-template-columns:1fr 1fr}.on{box-shadow:none}summary,.in>div,li{break-inside:avoid}.in{display:block;columns:2;padding-left:0}.in>div{margin-bottom:16px}summary{break-after:avoid}h2{break-after:avoid}}
+</style>
+</head>
+<body>
+<header><div class="cover">
+<div><h1 id="title"></h1><p id="intro"></p><div class="s" id="upd"></div></div>
+<svg id="pic" viewBox="0 0 560 400" aria-hidden="true"></svg>
+</div></header>
+<section><h2>Where you are</h2><div class="now"><div id="next"></div>
+<div class="prog" id="prog"></div></div></section>
+<section id="todos" style="padding-top:0"><h2>What you can do now</h2><div class="todo" id="todo"></div></section>
+<section id="course" style="padding-top:0"><h2>The course</h2><div class="mods" id="mods"></div></section>
+<section id="report" style="padding-top:0"><h2>Your grades</h2><div class="mods gr" id="grades"></div><p class="s note">A 6 is a pass. The steps above it aren’t equal: an 8 is already good work, an 8.5 is excellent, and a 9 or 10 is exceptional. A 10 is good enough to publish.</p><p class="s note2" id="scale"></p></section>
+<footer class="s">To bring this page up to date, ask your tutor.</footer>
+
+<noscript><section><p>This page needs JavaScript to show your course.</p></section></noscript>
+<script src="covers.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),db=window.COURSE;
+if(!db){document.body.innerHTML='<section><h1>Your course can’t be shown here</h1><p>Ask your tutor to update this page.</p></section>';throw new Error('data.js is missing')}
+const e=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const c=db.course,ms=db.modules,here=ms.find(m=>m.id===c.current_module);
+const day=d=>{const[y,m,n]=d.split('-');return new Date(y,m-1,n).toLocaleDateString('en-GB',{day:'numeric',month:'long'})};
+const graded=m=>m.exams.filter(x=>x.status==='graded');
+const best=(m,g)=>Math.max(0,...graded(m).map(x=>x.grades[g.id]||0));
+const avg=m=>{const b=m.goals.map(g=>best(m,g));return b.length&&b.every(Boolean)?{v:Math.floor(b.reduce((a,x)=>a+x)*10/b.length+.5)/10,ok:b.every(x=>x>=6)}:null};
+const passed=m=>!!avg(m)?.ok;
+// The module to show under "Where you are": the current one, or the next when that is passed or not set yet.
+const sitting=here?.exams.some(x=>x.status==='open'),cur=here&&(sitting||!passed(here))?here:ms.find(m=>!passed(m)),ready=cur?.status==='ready';
+const state=m=>avg(m)?.ok?'Passed':m===cur&&ready?'Studying':({building:'In the making',ready:'Ready'})[m.status]||'Planned';
+
+$('title').textContent=document.title=c.title;$('intro').textContent=c.introduction;$('upd').textContent='Updated '+db.updated;
+const row=x=>`<li><span>${e(x.title)}</span><span class="s">${x.minutes?x.minutes+' min':''}</span></li>`;
+const list=(h,a,f='')=>`<div><h3>${h}</h3><ul>${a.map(row).join('')}</ul>${f}</div>`;
+if(!cur){
+$('next').innerHTML=ms.length?'<div class="big">You finished the course</div><p>You can still study any module further for a higher grade.</p>':'<div class="big">Your course is being designed</div><p>The modules appear here once the plan is ready.</p>';
+$('todos').hidden=true;
+}else if(!ready){
+$('next').innerHTML=`<div class="s">Module ${ms.indexOf(cur)+1} of ${ms.length}</div><div class="big">${e(cur.title)}</div><p>${e(cur.introduction||cur.purpose)}</p><div class="s at">This module is up next. It is made to fit what you can do by now.</div>`;
+$('todos').hidden=true;
+}else{
+const at=cur.tasks.findIndex(x=>x.status!=='passed');
+$('next').innerHTML=`<div class="s">Module ${ms.indexOf(cur)+1} of ${ms.length}</div><div class="big">${e(cur.title)}</div><p>${e(cur.introduction)}</p>${at<0?'':`<div class="s at">Small task ${at+1} of ${cur.tasks.length}: ${e(cur.tasks[at].title)}, about ${cur.tasks[at].minutes} minutes</div>`}`;
+const ord=cur.teaching_order,open=cur.tasks.filter(x=>x.status!=='passed').sort((p,q)=>ord.indexOf(p.id)-ord.indexOf(q.id)).slice(0,1);
+const due=cur.readings.filter(x=>x.status==='to read'&&(!open[0]||ord.indexOf(x.file)<ord.indexOf(open[0].id)));
+// After an exam that didn't pass, the goals that aren't at a 6 yet come first, until a new exam is open.
+const again=!sitting&&cur.exams.length?cur.goals.filter(g=>best(cur,g)<6).map(g=>({title:g.text})):[];
+$('todo').innerHTML=(due.length?list('Read',due,cur.file&&`<p class="s f">In your module file, <b>${e(cur.file)}</b></p>`):'')+(open.length?list('Practise with your tutor',open):again.length?list('Practise with your tutor',again,'<p class="s f">Then you take a new exam on this.</p>'):list(cur.final_project?'Do the final project':'Take the exam',[{title:cur.exam_kind,minutes:cur.exams.length>1?0:cur.exam_minutes}]));
+}
+const mins=a=>a.reduce((s,x)=>s+x.minutes,0);
+const done=m=>avg(m)?.ok?1:m.tasks.length?mins(m.tasks.filter(x=>x.status==='passed'))/(mins(m.tasks)+(m.exam_minutes||0)):0;
+const hrs=ms.reduce((s,m)=>s+m.hours,0),spent=ms.reduce((s,m)=>s+m.hours*done(m),0),pc=hrs?Math.round(spent/hrs*100):0,left=hrs-spent,ln=left?Math.max(1,Math.round(left)):0;
+$('course').hidden=$('prog').hidden=!ms.length;$('report').hidden=!ms.some(avg);
+$('prog').innerHTML=`<div class="nums">${[[ms.filter(m=>avg(m)?.ok).length+' of '+ms.length,'modules done'],[pc+'%','complete'],[left?'± '+ln:'0',(ln===1?'hour':'hours')+' left']].map(([a,b])=>`<div><b>${a}</b><span class="s">${b}</span></div>`).join('')}</div><div class="bar" aria-hidden="true">${ms.map(m=>`<i style="flex:${m.hours}"><i style="width:${done(m)*100}%"></i></i>`).join('')}</div>`;
+
+const li=(a,b)=>`<li><span>${e(a)}</span><span class="s">${e(b)}</span></li>`;
+const prac={alone:'On your own','with help':'With help','not yet':'To practise'},ts={passed:'Passed',open:'To do','gave up':'Gave up'};
+const exam=m=>`<div><h4>Exam</h4><ul>${li(m.exam_kind,m.exam_minutes?m.exam_minutes+' min':'')}${m.exams.map((x,k)=>li((k?'Retake':'First exam')+', '+day(x.date),x.status==='graded'?(v=>v.every(g=>g>=6)?'Passed':v.filter(g=>g>=6).length+' of '+v.length+' goals passed')(Object.values(x.grades)):{open:'Open','gave up':'Gave up',invalid:'Invalid'}[x.status])).join('')}</ul></div>`;
+$('mods').innerHTML=ms.map((m,k)=>`<details class="${m===cur&&ready?'on':''}"><summary><span class="n">${k+1}</span><span><h3>${e(m.title)}</h3><div class="p">${e(m.purpose)}</div></span><span class="s h">${m.hours} hours</span><span class="s st">${state(m)}</span></summary><div class="in">${m.goals.length?`<div><h4>Learning goals</h4><ul>${m.goals.map(g=>li(g.text,prac[g.practice])).join('')}</ul></div>${m.tasks.length?`<div><h4>Small tasks</h4><ul>${m.tasks.map(x=>li(x.title,ts[x.status])).join('')}</ul></div>`:''}${m.readings.length?`<div><h4>Reading${m.file?` <span class="s">in ${e(m.file)}</span>`:''}</h4><ul>${m.readings.map(r=>li(r.title,r.status==='read'?'Read':r.minutes+' min')).join('')}</ul></div>`:''}`:`<div><h4>Still to be filled in</h4><p>The goals, reading and tasks are made when you get here, so that they fit what you can do by then.</p></div>`}${exam(m)}</div></details>`).join('');
+
+const word=v=>v<6?'Fail':v<7?'Satisfactory':v<8?'More than satisfactory':v<8.5?'Good':v<9?'Excellent':'Exceptional';
+$('grades').innerHTML=ms.filter(m=>avg(m)).map(m=>{const a=avg(m);return `<details><summary><span class="n">${ms.indexOf(m)+1}</span><h3>${e(m.title)}</h3><span class="s w">${a.ok?word(a.v):m.goals.filter(g=>best(m,g)>=6).length+' of '+m.goals.length+' goals passed'}</span><span class="g">${a.ok?a.v.toFixed(1):''}</span></summary><ul>${m.goals.map(g=>{const b=best(m,g),f=graded(m).map(q=>q.grades[g.id]).find(Boolean);return `<li><span>${e(g.text)}</span><span class="s w">${word(b)}${f<b?', up from '+f:''}</span><b>${b}</b></li>`}).join('')}</ul></details>`}).join('');
+$('scale').textContent=`The module grade is the average of its learning goals, and each goal needs at least a 6. ${c.target_grade?`Your target grade is ${c.target_grade}, and your`:'Your'} best grade always counts.`;
+
+document.documentElement.style.setProperty('--course',db.cover.hex);$('pic').innerHTML=COVERS[db.cover.drawing]();
+
+let was=[];const all=()=>[...document.querySelectorAll('details')];
+addEventListener('beforeprint',()=>{was=all().map(d=>d.open);all().forEach(d=>d.open=true)});
+addEventListener('afterprint',()=>all().forEach((d,k)=>d.open=was[k]));
+}
+</script>
+</body>
+</html>
