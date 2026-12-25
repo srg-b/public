@@ -34,17 +34,21 @@ A tool or method only reaches Things To Know if you can use it today, there's ev
 
 ## Install
 
+Install the skill for your whole user account, so that it's there in whichever folder you work. These commands do that for Claude Code.
+
 With the skills CLI:
 
 ```bash
-npx skills add srg-b/public --skill ai-newsletter-digest
+npx skills add srg-b/public --skill ai-newsletter-digest -g -a claude-code
 ```
 
 With the GitHub CLI:
 
 ```bash
-gh skill install srg-b/public ai-newsletter-digest
+gh skill install srg-b/public ai-newsletter-digest --agent claude-code --scope user
 ```
+
+For another assistant, replace `claude-code` with its name, such as `codex` or `cursor`. To install in the current folder only, leave out `-g` or `--scope user`.
 
 Or by hand: copy the `skills/ai-newsletter-digest` folder into your assistant's skills folder, for example `~/.claude/skills/` for Claude Code.
 
